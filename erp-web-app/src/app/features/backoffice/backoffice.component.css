@@ -3,7 +3,7 @@
     flex-wrap: wrap;
     flex-direction: row;
     height: 10vh;
-    border: 2px solid greenyellow;
+    /* border: 2px solid greenyellow; */
 }
 
 .main {
@@ -11,7 +11,7 @@
     flex-wrap: wrap;
     flex-direction: row;
     height: 80vh;
-    border: 2px solid plum;
+    /* border: 2px solid plum; */
 }
 
 .footer {
@@ -19,5 +19,5 @@
     flex-wrap: wrap;
     flex-direction: row;
     height: 10vh;
-    border: 2px solid black;
+    /* border: 2px solid black; */
 }
