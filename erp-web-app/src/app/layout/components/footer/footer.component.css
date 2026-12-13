@@ -1,0 +1,16 @@
+:host {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  width: 100%;
+  min-height: 100%;
+  padding: 0.75rem 1rem;
+  background: rgb(240, 214, 214);
+  color: #111;
+  overflow-wrap: anywhere;
+}

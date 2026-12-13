@@ -1,3 +1,7 @@
-<p>
-  footer works!
-</p>
+<footer class="footer" aria-label="Informações do usuário logado">
+  @if (user; as loggedUser) {
+    <span><strong>Usuário:</strong> {{ loggedUser.name }}</span>
+    <span><strong>E-mail:</strong> {{ loggedUser.email }}</span>
+    <span><strong>Perfil:</strong> {{ userTypeLabel(loggedUser.userType) }}</span>
+  }
+</footer>
