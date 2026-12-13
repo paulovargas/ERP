@@ -10,8 +10,8 @@ import { AuthResponse } from './models/AuthResponse';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  private readonly mockUsername = 'admin';
-  private readonly mockPassword = 'admin';
+  private readonly mockUsername = 'admin@tomesoft.com.br';
+  private readonly mockPassword = 'Senha123*';
   private readonly mockToken = 'mock-token-github-pages';
 
   AccessToken: string = "";
