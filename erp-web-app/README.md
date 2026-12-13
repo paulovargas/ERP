@@ -38,7 +38,7 @@ As validacoes do backend nao sao reproduzidas integralmente.
 
 Para voltar a API, encerre o servidor mock e execute `npm start`.
 Para compilar esse modo, execute `npm run build:mock`.
-O comando `build:github-pages` continua usando a configuracao de producao com API.
+O comando `build:github-pages` usa o mesmo mock, com as otimizacoes de producao.
 No PowerShell com scripts bloqueados, use `npm.cmd` no lugar de `npm`.
 
 Validacao do modo mock:
@@ -56,6 +56,11 @@ Para gerar os arquivos usados no GitHub Pages:
 ```bash
 npm run build:github-pages
 ```
+
+O comando atualiza a pasta `docs/` com o modo mock e a base `/ERP/`, incluindo
+o fallback `404.html` para as rotas Angular. No GitHub Pages, use as mesmas
+credenciais de demonstracao acima; os cadastros ficam salvos apenas no navegador.
+Inclua os arquivos gerados de `docs/` no commit da publicacao.
 
 ## Testes existentes
 

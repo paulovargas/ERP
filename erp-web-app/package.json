@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:github-pages": "ng build --configuration production --base-href /ERP/ && node scripts/prepare-github-pages.mjs",
+    "build:github-pages": "ng build --configuration production,github-pages --base-href /ERP/ && node scripts/prepare-github-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "start:mock": "ng serve --configuration mock",
