@@ -115,6 +115,8 @@ Opcionalmente, defina `DEFAULT_ADMIN_EMAIL`, `DEFAULT_ADMIN_NAME`, `DEFAULT_ADMI
 
 A API cria uma empresa padrao no primeiro boot, configurada por `DEFAULT_COMPANY_NAME` e `DEFAULT_COMPANY_DOCUMENT` (documento padrao local: `99999999000199`). O administrador inicial e os usuarios existentes sem empresa sao associados a essa empresa. A coluna de vínculo ainda aceita nulo para compatibilidade nesta etapa.
 
+Antes de atualizar uma instalacao existente, execute `src/main/resources/db/migration/V1__fundacao_multiempresa.sql` no banco com o usuario dono das tabelas. O usuario configurado em `ERP_DB_USER` precisa poder consultar e gravar em `companies` e `clients`; ele nao precisa ser dono das tabelas. O `ddl-auto=update` nao consegue alterar tabelas pertencentes a outro usuario.
+
 Esta entrega prepara o modelo de empresa, mas **ainda nao isola os dados por empresa**. O escopo de tenant sera aplicado aos endpoints em uma etapa posterior; nao cadastre empresas diferentes para uso real ate essa etapa estar concluida.
 
 ## Documentacao da API

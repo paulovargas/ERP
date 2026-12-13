@@ -94,10 +94,14 @@ public class DefaultUserConfig {
     }
 
     private void associateExistingUsers(ClientRepository clientRepository, Company company) {
-        clientRepository.findAll().stream()
+        var usersWithoutCompany = clientRepository.findAll().stream()
                 .filter(client -> client.getCompany() == null)
-                .forEach(client -> client.setCompany(company));
-        clientRepository.flush();
+                .peek(client -> client.setCompany(company))
+                .toList();
+
+        if (!usersWithoutCompany.isEmpty()) {
+            clientRepository.saveAll(usersWithoutCompany);
+        }
     }
 
     private String resolveDocument(String document, ClientRepository clientRepository) {
