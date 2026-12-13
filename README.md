@@ -6,6 +6,10 @@ Aplicação full stack de ERP com backend Java Spring Boot e frontend Angular, u
 
 https://paulovargas.github.io/ERP
 
+Usuario : admin@tomesoft.com.br
+
+Senha : Senha123*
+
 ## Modulos
 
 - `erp-api`: API REST em Java com Spring Boot, Spring Data JPA, PostgreSQL, Swagger/OpenAPI e empacotamento JAR executável.
