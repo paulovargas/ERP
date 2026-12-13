@@ -20,6 +20,33 @@ A aplicacao fica disponivel em `http://localhost:4200`.
 
 ## Build
 
+### Desenvolvimento sem API (mock)
+
+```bash
+npm run start:mock
+```
+
+Acesse `http://localhost:4200` com `admin@tomesoft.com.br` e senha de demonstracao `Senha123*`.
+As credenciais ficam em `src/app/core/mock-config.ts`.
+
+O modo mock atende login, menus do backoffice e listagem, inclusao, edicao e exclusao de clientes e usuarios.
+Os dois menus compartilham os cadastros, persistidos no navegador na chave
+`erp_mock_clients_v1` do localStorage. Remova essa chave para restaurar os dados iniciais.
+Somente o administrador de demonstracao pode fazer login: criar usuarios ou editar suas
+senhas no mock nao altera as credenciais de acesso. As senhas dos cadastros nao sao persistidas.
+As validacoes do backend nao sao reproduzidas integralmente.
+
+Para voltar a API, encerre o servidor mock e execute `npm start`.
+Para compilar esse modo, execute `npm run build:mock`.
+O comando `build:github-pages` continua usando a configuracao de producao com API.
+No PowerShell com scripts bloqueados, use `npm.cmd` no lugar de `npm`.
+
+Validacao do modo mock:
+
+```bash
+npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/core/interceptors/mock.interceptor.spec.ts
+```
+
 ```bash
 npm run build
 ```
