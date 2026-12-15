@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
-import { defer, of, throwError } from 'rxjs';
+import { catchError, defer, of, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { mockCredentials } from '../mock-config';
@@ -29,7 +29,7 @@ export const mockInterceptor: HttpInterceptorFn = (request, next) => {
     return next(request);
   }
 
-  return defer(() => {
+  const mockResponse = defer(() => {
     const path = request.url.slice(environment.apiUrl.length).split('?')[0];
     if (path === '/auth/login' && request.method === 'POST') {
       const credentials = request.body as AuthRequest;
@@ -106,4 +106,23 @@ export const mockInterceptor: HttpInterceptorFn = (request, next) => {
 
     return failure(405, 'Operacao nao implementada no modo mock.');
   });
+
+  const isLogin = request.url.split('?')[0] === `${environment.apiUrl}/auth/login` &&
+    request.method === 'POST';
+  const isMockSession = request.headers.get('Authorization') === `Bearer ${MOCK_TOKEN}`;
+
+  if (!isLogin) {
+    return isMockSession ? mockResponse : next(request);
+  }
+
+  // Um novo login tenta a API mesmo quando a sessao anterior era de demonstracao.
+  const loginRequest = isMockSession
+    ? request.clone({ headers: request.headers.delete('Authorization') })
+    : request;
+
+  return next(loginRequest).pipe(
+    catchError((error: unknown) => error instanceof HttpErrorResponse && error.status === 0
+      ? mockResponse
+      : throwError(() => error))
+  );
 };
