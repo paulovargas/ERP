@@ -77,10 +77,16 @@ describe('Mock development mode', () => {
   it('loads the backoffice menus without the API', () => {
     auth.login(mockCredentials).subscribe();
     TestBed.inject(MenuService).findMyMenus().subscribe(menus => {
+      expect(menus.length).toBe(34);
+      expect(menus.filter(menu => menu.endereco === null).map(menu => menu.nome))
+        .toEqual(['Sistema', 'Cadastros', 'Movimento', 'Relatorios', 'Integracao']);
+      for (const menu of menus.filter(menu => menu.endereco !== null)) {
+        expect(menus.some(parent => parent.id === menu.raiz && parent.endereco === null)).toBeTrue();
+      }
       const system = menus.find(menu => menu.nome === 'Sistema')!;
       const registrations = menus.find(menu => menu.nome === 'Cadastros')!;
-      expect(menus.some(menu => menu.endereco === '/usuarios' && menu.raiz === system.id)).toBeTrue();
-      expect(menus.some(menu => menu.endereco === '/clientes' && menu.raiz === registrations.id)).toBeTrue();
+      expect(menus.some(menu => menu.endereco === '/backoffice/usuarios' && menu.raiz === system.id)).toBeTrue();
+      expect(menus.some(menu => menu.endereco === '/backoffice/clientes' && menu.raiz === registrations.id)).toBeTrue();
     });
     backend.expectNone(`${environment.apiUrl}/menus/me`);
   });

@@ -30,7 +30,9 @@ Acesse `http://localhost:4200` com `admin@tomesoft.com.br` e senha de demonstrac
 As credenciais ficam em `src/app/core/mock-config.ts`.
 
 O modo mock atende login, menus do backoffice e listagem, inclusao, edicao e exclusao de clientes e usuarios.
-Os dois menus compartilham os cadastros, persistidos no navegador na chave
+O menu mock exibe o catalogo completo da API: Sistema, Cadastros, Movimento, Relatorios e Integracao.
+As telas implementadas continuam sendo Clientes e Usuarios; as demais opcoes ainda nao possuem paginas.
+Clientes e Usuarios compartilham os cadastros, persistidos no navegador na chave
 `erp_mock_clients_v1` do localStorage. Remova essa chave para restaurar os dados iniciais.
 Somente o administrador de demonstracao pode fazer login: criar usuarios ou editar suas
 senhas no mock nao altera as credenciais de acesso. As senhas dos cadastros nao sao persistidas.

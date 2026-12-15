@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 import { mockCredentials } from '../mock-config';
 import { AuthRequest, AuthResponse } from '../models/auth.model';
 import { ClientCreateRequest, ClientResponse, ClientUpdateRequest } from '../models/client.model';
-import { MenuResponse } from '../models/menu.model';
+import { mockMenus } from '../mocks/menus.mock';
 
 const DATA_KEY = 'erp_mock_clients_v1';
 export const MOCK_TOKEN = 'erp-mock-token';
@@ -49,13 +49,7 @@ export const mockInterceptor: HttpInterceptorFn = (request, next) => {
     }
 
     if (path === '/menus/me' && request.method === 'GET') {
-      const body: MenuResponse[] = [
-        { id: 1, name: 'Sistema', address: null, position: 0, root: null },
-        { id: 3, name: 'Cadastros', address: null, position: 1, root: null },
-        { id: 2, name: 'Usuarios', address: '/usuarios', position: 0, root: 1 },
-        { id: 4, name: 'Clientes', address: '/clientes', position: 0, root: 3 }
-      ];
-      return of(new HttpResponse({ status: 200, body }));
+      return of(new HttpResponse({ status: 200, body: mockMenus.map(menu => ({ ...menu })) }));
     }
 
     const match = /^\/(clients|users)(?:\/(\d+))?$/.exec(path);

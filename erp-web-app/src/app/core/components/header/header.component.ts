@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuDropdownComponent } from '../menu-dropdown/menu-dropdown.component';
+import { NavigationComponent } from '../../../layout/components/navigation/navigation.component';
 
 @Component({
   selector: 'app-header',
-  imports: [MenuDropdownComponent],
+  imports: [NavigationComponent],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
 })
