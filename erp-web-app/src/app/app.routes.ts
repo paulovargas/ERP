@@ -17,15 +17,15 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       {
-      path: 'clientes',
-      component: ClientTableComponent,
-      outlet: 'main',
-    },
+        path: 'clientes',
+        component: ClientTableComponent,
+        outlet: 'main'
+      },
       {
-      path: 'usuarios',
-      component: UsersComponent,
-      outlet: 'main',
-    },
+        path: 'usuarios',
+        component: UsersComponent,
+        outlet: 'main'
+      }
     ]
   },
   {

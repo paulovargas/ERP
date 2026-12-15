@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { NavigationComponent } from '../../layout/components/navigation/navigation.component';
 import { MainComponent } from '../../layout/components/main/main.component';
 import { FooterComponent } from '../../layout/components/footer/footer.component';
@@ -9,11 +9,4 @@ import { FooterComponent } from '../../layout/components/footer/footer.component
   styleUrls: ['./backoffice.component.css'],
   imports: [NavigationComponent, MainComponent, FooterComponent]
 })
-export class BackofficeComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() {
-  }
-
-}
+export class BackofficeComponent {}

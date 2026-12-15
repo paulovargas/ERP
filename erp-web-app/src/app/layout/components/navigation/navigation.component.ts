@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 
 import { MenuItem } from '../../../core/models/menu.model';
 import { MenuService } from '../../../core/services/menu.service';
-import { ModalContentComponent } from '../../../core/components/menu-dropdown/menu-dropdown.component';
+import { ModalContentComponent } from '../../../core/components/modal-content/modal-content.component';
 
 @Component({
   selector: 'app-navigation',
