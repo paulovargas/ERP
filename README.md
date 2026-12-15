@@ -8,7 +8,7 @@ https://paulovargas.github.io/ERP
 
 Usuario : admin@tomesoft.com.br
 
-Senha : Senha123*
+Senha : Senha123456*
 
 ## Modulos
 
